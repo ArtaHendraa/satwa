@@ -3997,7 +3997,7 @@ const LAYOUTS = [
     value: "clock",
     label: "Pixel clock",
     about: "The time in large digits, made of the same cells as the animals, which pass behind it.",
-    sc: { scPos: "below", scX: 0, scY: 0, scCols: 8, scGap: 4, scShape: "none", scSize: 34, scIcon: 0.76, scOpacity: 1, scLabel: "below", scLabelBg: false, scLabelWidth: 78 },
+    sc: { scPos: "below", scX: 0, scY: 0, scCols: 8, scGap: 0, scSize: 56, scLabel: "below", scLabelBg: true, scLabelWidth: 90 },
   },
   {
     value: "panel",
@@ -4018,7 +4018,7 @@ const laidOut = () => ({ ...settings, ...layoutNow().sc });
 
 function applyLayout() {
   document.documentElement.dataset.layout = settings.layout;
-  $("shortcuts").classList.toggle("glass", settings.layout === "dock" || settings.layout === "clock");
+  $("shortcuts").classList.toggle("glass", settings.layout === "dock");
   styleShortcuts();
   renderShortcuts();
   placePixelClock();

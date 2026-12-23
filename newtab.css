@@ -1024,10 +1024,6 @@ button {
 }
 
 /* Pixel clock: the room its digits are drawn in; the time as text is only for screen readers */
-[data-layout="clock"] {
-  --bar-w: 668px;
-}
-
 [data-layout="clock"] .pixel-clock {
   display: block;
   height: 126px; /* until placePixelClock sizes it */
@@ -1048,33 +1044,16 @@ button {
 }
 
 [data-layout="clock"] .links {
-  margin-top: 16px;
+  margin-top: 20px;
 }
 
-/* the shortcuts on a glass tray as wide as the search bar, names and all, clear of the animals */
+/* a second row, with more than eight */
 [data-layout="clock"] .links .shortcuts {
-  --tray-pad: 8px;
-  max-width: var(--bar-w);
-  padding: var(--tray-pad);
-  border-radius: var(--r-bar);
-  pointer-events: auto;
-  --lg-tint-min: 0.5;
-  --lg-frost-min: 16px;
-}
-
-[data-layout="clock"] .links .shortcut {
-  gap: 5px;
-  padding: 8px 0 7px;
-  border-radius: calc(var(--r-bar) - var(--tray-pad));
-  transition: background 140ms ease;
-}
-
-[data-layout="clock"] .links .shortcut:is(:hover, :focus-visible) {
-  background: rgb(255 255 255 / 0.08);
+  row-gap: 16px;
 }
 
 [data-layout="clock"] .links .sc-label {
-  text-shadow: none;
+  padding-inline: 6px;
 }
 
 /* tiles without a plate light up under the pointer */
@@ -2983,5 +2962,22 @@ button {
   }
   .masthead {
     margin-bottom: 16px;
+  }
+
+  [data-layout="clock"] .pixel-clock {
+    margin: 0;
+  }
+
+  [data-layout="clock"] .masthead {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  [data-layout="clock"] .links {
+    margin-top: 10px;
+  }
+
+  [data-layout="clock"] .links .shortcuts {
+    row-gap: 8px;
   }
 }
