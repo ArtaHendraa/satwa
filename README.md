@@ -94,7 +94,7 @@ The extension isn't on the Chrome Web Store yet, so you install it in **Develope
 
 ### Option 1: Download the ZIP (easiest)
 
-1. Download the [**ZIP of the latest version**](https://github.com/ArtaHendraa/ascii-animals-extension/archive/refs/heads/main.zip).
+1. Download the [**ZIP of the latest version**](https://github.com/ArtaHendraa/satwa/archive/refs/heads/main.zip).
 2. Unzip it into a folder you'll keep (for example `Documents/satwa`).
    > ⚠️ Chrome loads the extension from that folder every time, so don't delete or move it afterwards.
 3. Open **`chrome://extensions`** in Chrome.
@@ -106,7 +106,7 @@ The extension isn't on the Chrome Web Store yet, so you install it in **Develope
 ### Option 2: Clone with Git
 
 ```bash
-git clone https://github.com/ArtaHendraa/ascii-animals-extension.git satwa
+git clone https://github.com/ArtaHendraa/satwa.git
 ```
 
 Then follow steps 3–6 above and select the cloned `satwa` folder.
@@ -421,7 +421,7 @@ Ideas, bug reports and pull requests are welcome!
 2. Make your changes and test them with **Load unpacked**.
 3. Commit, push and open a pull request describing what you changed (screenshots help!).
 
-Found a bug or have an idea for a new animal? [Open an issue](https://github.com/ArtaHendraa/ascii-animals-extension/issues).
+Found a bug or have an idea for a new animal? [Open an issue](https://github.com/ArtaHendraa/satwa/issues).
 
 ## License
 
