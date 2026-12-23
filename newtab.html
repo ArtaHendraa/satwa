@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>New Tab</title>
+    <script src="focus.js"></script>
     <link rel="icon" id="favicon" href="icons/icon32.png" />
     <link rel="stylesheet" href="newtab.css" />
   </head>
@@ -12,49 +13,70 @@
     <canvas id="bokeh" aria-hidden="true"></canvas>
 
     <main class="stage">
-      <!-- over the greeting and the tiles, under the search bar, which comes later at the same level -->
-      <div class="notes" id="notes" role="region" aria-label="Notes"></div>
-
-      <div class="masthead">
-        <div class="clock" id="clock" aria-live="off"></div>
-        <h1 class="greeting" id="greeting"></h1>
-      </div>
-
-      <div class="search">
-        <form class="composer glass" id="composer" autocomplete="off">
-          <svg class="composer-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="m15.5 15.5 5 5" />
-          </svg>
-          <input id="query" name="q" type="text" placeholder="Search or type a URL" aria-label="Search or type a URL" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" />
-          <button type="submit" class="send" id="send" aria-label="Search" disabled>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 19V5M5 12l7-7 7 7" />
+      <!-- Settings > Look > Layout arranges what's in here; the Panel layout shows the glass behind it -->
+      <div class="board">
+        <div class="board-back glass" aria-hidden="true"></div>
+        <div class="masthead">
+          <!-- the countdown from the search bar ("25m", then Enter), above the clock -->
+          <div class="timer glass" id="timer" role="timer" aria-live="off" hidden>
+            <svg class="timer-ring" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <circle class="timer-track" cx="10" cy="10" r="8" />
+              <circle class="timer-left" id="timerLeft" cx="10" cy="10" r="8" pathLength="100" />
             </svg>
-          </button>
-        </form>
-        <div class="suggest glass" id="suggest" role="listbox" aria-label="Suggestions" hidden></div>
-      </div>
-
-      <div class="links sc-scope sc-live" id="links">
-        <nav class="shortcuts" id="shortcuts" aria-label="Shortcuts"></nav>
-        <form class="link-form glass" id="linkForm" hidden autocomplete="off" aria-label="Add shortcut">
-          <input id="linkUrl" type="text" placeholder="Address, e.g. github.com" aria-label="Address" spellcheck="false" />
-          <input id="linkName" type="text" maxlength="40" placeholder="Name (optional)" aria-label="Name" spellcheck="false" />
-          <div class="link-form-actions">
-            <button type="button" class="pill" id="linkCancel">Cancel</button>
-            <button type="submit" class="pill primary">Add</button>
+            <span class="timer-text" id="timerText"></span>
+            <button type="button" class="timer-stop" id="timerStop" aria-label="Stop the timer" title="Stop the timer">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
           </div>
-        </form>
+          <div class="clock-line">
+            <span class="clock" id="clock" aria-live="off"><span id="clockDate"></span><span class="clock-time" id="clockTime"></span></span>
+            <!-- Settings > General > Weather: the temperature and sky where you are -->
+            <span class="weather" id="weather" hidden></span>
+          </div>
+          <!-- where the Pixel clock layout draws the time, in the scene's own cells (drawPixelClock) -->
+          <div class="pixel-clock" id="pixelClock" aria-hidden="true"></div>
+          <h1 class="greeting" id="greeting"></h1>
+        </div>
+
+        <div class="search">
+          <form class="composer glass" id="composer" autocomplete="off">
+            <!-- the magnifier, or the icon of the site a keyword put in the box -->
+            <span class="composer-lead" aria-hidden="true">
+              <svg class="composer-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m15.5 15.5 5 5" />
+              </svg>
+              <svg class="composer-cmd" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+              </svg>
+              <!-- "@tabs", "@bookmarks", "@history": the icon of the one source searched -->
+              <svg class="composer-scope" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path id="composerScopeIcon" d="" />
+              </svg>
+              <span class="composer-site" id="composerSite"></span>
+            </span>
+            <input id="query" name="q" type="text" placeholder="Search or type a URL" aria-label="Search or type a URL" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" />
+            <label class="composer-keys" for="query" aria-hidden="true"><kbd class="mod-key">⌘</kbd><kbd>K</kbd></label>
+            <span class="composer-fx" id="composerFx" aria-hidden="true"></span>
+          </form>
+          <div class="suggest glass" id="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+          <!-- a line saying what a command or timer just did -->
+          <div class="notice glass" id="notice" role="status" hidden></div>
+        </div>
+
+        <div class="links sc-scope sc-live" id="links">
+          <nav class="shortcuts" id="shortcuts" aria-label="Shortcuts"></nav>
+          <form class="link-form glass" id="linkForm" hidden autocomplete="off" aria-label="Add shortcut">
+            <input id="linkUrl" type="text" placeholder="Address, e.g. github.com" aria-label="Address" spellcheck="false" />
+            <input id="linkName" type="text" maxlength="40" placeholder="Name (optional)" aria-label="Name" spellcheck="false" />
+            <div class="link-form-actions">
+              <button type="button" class="pill" id="linkCancel">Cancel</button>
+              <button type="submit" class="pill primary">Add</button>
+            </div>
+          </form>
+        </div>
       </div>
     </main>
-
-    <button type="button" class="note-add glass" id="noteAdd" aria-label="New note" title="New note (N)">
-      <!-- Heroicons v2 outline: pencil-square (MIT, heroicons.com) -->
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
-      </svg>
-    </button>
 
     <button type="button" class="tweaks-toggle glass" id="tweaksToggle" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="tweaks">
       <!-- Heroicons v2 outline: cog-6-tooth (MIT, heroicons.com) -->
@@ -82,13 +104,14 @@
         <div class="tweaks-main">
           <div class="tweaks-side">
             <nav class="tweaks-nav" id="tweaksNav" role="tablist" aria-label="Settings sections" aria-orientation="vertical"></nav>
-            <p class="tweaks-tip">Press <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> to switch animals, <kbd>/</kbd> to search and <kbd>N</kbd> for a new note.</p>
+            <p class="tweaks-tip">Press <kbd>/</kbd> or <kbd class="mod-key">⌘</kbd><kbd>K</kbd> to search, <kbd>&gt;</kbd> in it for commands, <kbd>@</kbd> to search one place, and <kbd>?</kbd> for the guide to everything here.</p>
           </div>
           <div class="tweaks-body" id="tweaksBody"></div>
         </div>
       </div>
     </dialog>
 
+    <script src="answers.js"></script>
     <script src="newtab.js"></script>
   </body>
 </html>

@@ -1,13 +1,37 @@
 {
   "manifest_version": 3,
-  "name": "ASCII Animals New Tab",
-  "version": "1.1.0",
-  "description": "Replaces the new tab page with drifting pixel and ASCII animals behind a glass search bar.",
+  "name": "Satwa: Living New Tab",
+  "short_name": "Satwa",
+  "version": "2.0.0",
+  "description": "A living new tab page: pixel and ASCII animals drift behind a glass search bar with commands, shortcuts and layouts.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
-  "permissions": ["storage", "search", "favicon"],
-  "host_permissions": ["https://suggestqueries.google.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "search",
+    "favicon",
+    "history",
+    "tabs",
+    "bookmarks",
+    "sessions",
+    "topSites",
+    "alarms",
+    "notifications",
+    "tabGroups",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://suggestqueries.google.com/*",
+    "https://search.brave.com/*",
+    "https://duckduckgo.com/*",
+    "https://www.bing.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://api.open-meteo.com/*"
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
